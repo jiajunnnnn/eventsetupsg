@@ -181,7 +181,7 @@
     .hero-media .on{opacity:.5}
     .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,rgba(14,15,17,.93) 0%,rgba(14,15,17,.78) 42%,rgba(14,15,17,.42) 100%)}
     .hero-scrim:after{content:"";position:absolute;inset:0;background:radial-gradient(130% 90% at 85% 15%,transparent 40%,rgba(14,15,17,.6) 100%)}
-    .hero-inner{position:relative;z-index:2;width:100%;padding:5rem 0}
+    .hero-inner{position:relative;z-index:2;width:100%;padding-top:5rem;padding-bottom:5rem}
     .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:.74rem;font-weight:600;letter-spacing:.04em;padding:.45rem .9rem;border-radius:999px;margin-bottom:1.6rem}
     .hero-badge .dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.22)}
     .hero h1{font-size:clamp(2.6rem,6vw,5rem);color:#fff;max-width:14ch;margin-bottom:1.3rem}
@@ -447,6 +447,10 @@
     .float-wa:hover{transform:scale(1.08)}
     .float-wa svg{width:30px;height:30px;color:#fff}
     @media(max-width:860px){.float-wa{display:none}}
+      .contact-grid>*,.fgrid,.fgrid>*,.field input,.field select,.field textarea{min-width:0;max-width:100%}
+    @media(max-width:600px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:960px){.contact-grid{grid-template-columns:minmax(0,1fr)}}
+    .games-line{margin-top:1.6rem;text-align:center;color:var(--muted)} .games-line a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:4px}
   </style>
 </head>
 <body>
@@ -504,8 +508,8 @@
 <!-- ─── TICKER ─── -->
 <div class="ticker" aria-hidden="true">
   <div class="ticker-track">
-    <span>Roadshow Booths&nbsp; Roadshow Booths&nbsp; LED Screen Rental&nbsp; Island-Wide Logistics&nbsp; 600-Pallet Warehouse&nbsp; Same-Day Quotes&nbsp; Full Teardown&nbsp; Exhibitions&nbsp; Corporate Activations&nbsp;</span>
-    <span>Roadshow Booths&nbsp; Roadshow Booths&nbsp; LED Screen Rental&nbsp; Island-Wide Logistics&nbsp; 600-Pallet Warehouse&nbsp; Same-Day Quotes&nbsp; Full Teardown&nbsp; Exhibitions&nbsp; Corporate Activations&nbsp;</span>
+    <span>Roadshow Booths&nbsp; Roadshow Games&nbsp; LED Screen Rental&nbsp; Island-Wide Logistics&nbsp; 600-Pallet Warehouse&nbsp; Same-Day Quotes&nbsp; Full Teardown&nbsp; Exhibitions&nbsp; Corporate Activations&nbsp;</span>
+    <span>Roadshow Booths&nbsp; Roadshow Games&nbsp; LED Screen Rental&nbsp; Island-Wide Logistics&nbsp; 600-Pallet Warehouse&nbsp; Same-Day Quotes&nbsp; Full Teardown&nbsp; Exhibitions&nbsp; Corporate Activations&nbsp;</span>
   </div>
 </div>
 
@@ -590,6 +594,7 @@
         </div>
       </article>
     </div>
+    <p class="games-line">Need a crowd-puller at your booth? <a href="/roadshow-games-singapore">See roadshow games and photo booths</a></p>
   </div>
 </section>
 
@@ -913,7 +918,8 @@
         <a href="/led-screen-rental-singapore">LED Screen Rental Singapore</a>
         <a href="/event-logistics-singapore">Event Logistics Singapore</a>
         <a href="/booth-setup-cost-singapore">Booth Setup Cost Guide</a>
-        <a href="/packing-repackaging-singapore">Packing &amp; Repackaging Singapore</a>
+        <a href="/roadshow-games-singapore">Roadshow Games</a>
+          <a href="/packing-repackaging-singapore">Packing &amp; Repackaging Singapore</a>
         <a href="#contact">Event Warehousing</a>
       </div>
       <div class="ft-col">
