@@ -408,13 +408,27 @@
     .rw-banner img{width:100%;display:block}
     @media(max-width:860px){.rw-feat{grid-template-columns:1fr}.rw-feat.flip .rw-media{order:0}}
 
-    /* ── Recent jobs grid ── */
-    #jobs{background:var(--paper-2)}
-    .rj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-    @media(max-width:900px){.rj-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:600px){.rj-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
-    .rj-card{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-    .rj-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+    /* ── Recent jobs swipeable deck ── */
+    #jobs{background:var(--paper-2);overflow:hidden}
+    .rj-deck-wrap{position:relative}
+    .rj-grid{display:flex;gap:1.4rem;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:.4rem .2rem 1.2rem;cursor:grab;outline-offset:4px}
+    .rj-grid::-webkit-scrollbar{display:none}
+    .rj-grid.dragging{cursor:grabbing;scroll-snap-type:none}
+    .rj-grid.dragging *{pointer-events:none}
+    .rj-card{flex:0 0 calc((100% - 2.8rem)/3);scroll-snap-align:start;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:box-shadow .35s}
+    .rj-card:hover{box-shadow:var(--shadow-lg)}
+    .rj-grid .reveal{opacity:1;transform:none}
+    @media(max-width:900px){.rj-card{flex-basis:calc((100% - 1.4rem)/2)}}
+    @media(max-width:600px){.rj-grid{gap:1rem}.rj-card{flex-basis:86%}}
+    .rj-controls{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:.2rem}
+    .rj-nav{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--amber);background:#fff;color:var(--amber-dk);font-size:1.25rem;font-weight:700;cursor:pointer;display:grid;place-items:center;transition:transform .18s,background .18s}
+    .rj-nav:hover{background:var(--amber);color:#1a1200;transform:translateY(-2px)}
+    .rj-nav:focus-visible,.rj-grid:focus-visible,.rj-dot:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+    .rj-dots{display:flex;gap:.45rem;align-items:center}
+    .rj-dot{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#cfc9bd;cursor:pointer}
+    .rj-dot.on{background:var(--amber-dk);transform:scale(1.35)}
+    .rj-count{font-size:.85rem;font-weight:700;color:var(--muted);min-width:3.2em;text-align:center}
+    @media(prefers-reduced-motion:reduce){.rj-grid{scroll-behavior:auto}}
     .rj-media{position:relative;background:#000;aspect-ratio:4/3;overflow:hidden}
     .rj-media img.rj-ph{width:100%;height:100%;object-fit:cover;display:block}
     .rj-media video{width:100%;height:100%;object-fit:cover;display:block}
@@ -635,7 +649,7 @@
   </div>
 </section>
 
-<!-- ─── RECENT JOBS (grid) ─── -->
+<!-- ─── RECENT JOBS (swipeable deck) ─── -->
 <section id="jobs" class="sec">
   <div class="wrap">
     <div class="sec-head center reveal">
@@ -643,7 +657,8 @@
       <h2>Race Tents, Mall Roadshows &amp; In-Store LED.</h2>
       <p>Real setups from recent work across Singapore — photographed and filmed on site by our own crew.</p>
     </div>
-    <div class="rj-grid">
+    <div class="rj-deck-wrap">
+    <div class="rj-grid" id="rjDeck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Recent jobs — swipe, drag or use arrow keys">
       <article class="rj-card reveal">
         <div class="rj-media"><video poster="assets/images/led-counters-poster.jpg" muted loop playsinline preload="metadata" aria-label="Video of curved LED counters at spirits brand activations"><source src="assets/videos/led-counters-showcase.mp4" type="video/mp4"></video><button class="rj-play" type="button">▶ Play</button></div>
         <div class="rj-body"><span class="rj-tag">LED counters · Video</span><h3>LED counters for spirits</h3><p>Curved LED counters and totems for premium spirits brands — a golf-club bar counter, a ballroom counter and a lounge totem, all running brand film on the serving face.</p><button type="button" class="rj-btn" onclick="prefillQuote('LED Screen Rental','curved LED counter / LED totem setup')">Get a setup like this</button></div>
@@ -684,6 +699,13 @@
         <div class="rj-media"><picture><source srcset="assets/images/job-glenlivet-banquet.webp" type="image/webp"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-glenlivet-banquet.jpg" alt="Glenlivet curved LED display pillars glowing blue in a banquet room set with round tables" width="624" height="368"></picture></div>
         <div class="rj-body"><span class="rj-tag">Banquet displays</span><h3>Glenlivet banquet pillars</h3><p>Curved LED display pillars flanking a banquet room — bottle visuals glowing on both sides of the floor for a Glenlivet dinner event.</p><button type="button" class="rj-btn" onclick="prefillQuote('LED Screen Rental','LED display pillars from the Glenlivet banquet setup')">Get a setup like this</button></div>
       </article>
+    </div>
+    <div class="rj-controls">
+      <button type="button" class="rj-nav" id="rjPrev" aria-label="Previous job">&#8249;</button>
+      <div class="rj-dots" id="rjDots" aria-label="Choose job"></div>
+      <span class="rj-count" id="rjCount" aria-live="polite">1 / 10</span>
+      <button type="button" class="rj-nav" id="rjNext" aria-label="Next job">&#8250;</button>
+    </div>
     </div>
   </div>
 </section>
@@ -982,6 +1004,86 @@
     v.addEventListener('click',function(){if(v.paused){v.play();}else{v.pause();}sync();});
     v.addEventListener('ended',sync);
   });
+
+
+  /* Recent-jobs swipeable deck: swipe/drag, buttons, dots, keys, auto-loop */
+  (function(){
+    var deck=document.getElementById('rjDeck');if(!deck)return;
+    var cards=[].slice.call(deck.querySelectorAll('.rj-card'));
+    var dotsBox=document.getElementById('rjDots'),count=document.getElementById('rjCount');
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var idx=0,timer=null,resumeT=null,paused=false;
+    var dots=cards.map(function(c,i){
+      c.setAttribute('aria-roledescription','slide');
+      c.setAttribute('aria-label',(i+1)+' of '+cards.length);
+      var d=document.createElement('button');d.type='button';d.className='rj-dot';
+      d.setAttribute('aria-label','Go to job '+(i+1));
+      d.addEventListener('click',function(){go(i);poke();});
+      dotsBox.appendChild(d);return d;
+    });
+    function step(){return cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:deck.clientWidth;}
+    function sync(){
+      idx=Math.max(0,Math.min(cards.length-1,Math.round(deck.scrollLeft/step())));
+      dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});
+      if(count)count.textContent=(idx+1)+' / '+cards.length;
+    }
+    function go(i){
+      idx=(i+cards.length)%cards.length;
+      deck.scrollTo({left:idx*step(),behavior:reduced?'auto':'smooth'});
+      dots.forEach(function(d,j){d.classList.toggle('on',j===idx);});
+      if(count)count.textContent=(idx+1)+' / '+cards.length;
+    }
+    function start(){
+      if(reduced||timer||paused||document.hidden)return;
+      timer=setInterval(function(){
+        var max=deck.scrollWidth-deck.clientWidth;
+        if(deck.scrollLeft>=max-8){go(0);}else{go(idx+1);}
+      },3500);
+    }
+    function stop(){if(timer){clearInterval(timer);timer=null;}}
+    function poke(){ /* pause on interaction, resume after idle */
+      paused=true;stop();clearTimeout(resumeT);
+      resumeT=setTimeout(function(){paused=false;start();},6000);
+    }
+    document.getElementById('rjPrev').addEventListener('click',function(){go(idx-1);poke();});
+    document.getElementById('rjNext').addEventListener('click',function(){go(idx+1);poke();});
+    deck.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'){e.preventDefault();go(idx+1);poke();}
+      if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1);poke();}
+    });
+    var ticking=false;
+    deck.addEventListener('scroll',function(){
+      if(!ticking){ticking=true;requestAnimationFrame(function(){sync();ticking=false;});}
+    },{passive:true});
+    ['pointerdown','touchstart','wheel'].forEach(function(ev){
+      deck.addEventListener(ev,poke,{passive:true});
+    });
+    deck.addEventListener('mouseenter',function(){paused=true;stop();});
+    deck.addEventListener('mouseleave',function(){paused=false;start();});
+    deck.addEventListener('focusin',function(){paused=true;stop();});
+    deck.addEventListener('focusout',function(){paused=false;start();});
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){stop();}else{start();}
+    });
+    /* mouse drag to scroll (touch uses native swipe) */
+    var down=false,sx=0,sl=0,moved=false;
+    deck.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse')return;
+      down=true;moved=false;sx=e.clientX;sl=deck.scrollLeft;
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!down)return;
+      var dx=e.clientX-sx;
+      if(Math.abs(dx)>6){moved=true;deck.classList.add('dragging');}
+      if(moved)deck.scrollLeft=sl-dx;
+    });
+    window.addEventListener('pointerup',function(){
+      if(!down)return;down=false;deck.classList.remove('dragging');
+      if(moved){sync();go(idx);}
+    });
+    deck.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    sync();start();
+  })();
 
   /* Lead form → Apps Script (email + sheet) */
   (function(){
