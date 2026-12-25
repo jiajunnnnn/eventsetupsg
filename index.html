@@ -449,6 +449,10 @@
     .rj-media img.rj-ph{width:100%;height:100%;object-fit:contain;object-position:center;background:#eef0f3;display:block}
     .rj-media video{width:100%;height:100%;object-fit:contain;object-position:center;background:#eef0f3;display:block}
     .rj-media video.rj-contain{object-fit:contain;position:relative;z-index:1}
+    .rj-loop img.rj-ph{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}
+    .rj-loop img.rj-ph.active{opacity:1}
+    .rj-loop .rj-label{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(20,20,20,.82);color:#fff;font-size:.75rem;font-weight:600;padding:.25rem .6rem;border-radius:4px}
+    @media(prefers-reduced-motion:reduce){.rj-loop img.rj-ph{transition:none}}
     .rj-backdrop{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.3)}
     .rj-play{position:absolute;left:12px;bottom:12px;z-index:2;background:rgba(10,10,10,.78);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 15px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Manrope',sans-serif}
     .rj-body{padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
@@ -704,18 +708,12 @@
         <div class="rj-media"><picture><source srcset="assets/images/job-tiger-balm-kiprun.webp" type="image/webp"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-tiger-balm-kiprun.jpg" alt="Tiger Balm recovery tent at The Kiprun Singapore — marquee with branded banners, feather flags and a product display stand" width="1600" height="1200"></picture></div>
         <div class="rj-body"><span class="rj-tag">Outdoor tent</span><h3>Tiger Balm × The Kiprun</h3><p>Recovery-zone marquee for race day: full printed tent walls, crowd-barrier banners, feather flags and product displays, installed outdoors before the runners arrived.</p><button type="button" class="rj-btn" onclick="prefillQuote('Booth Setup','Tiger Balm × The Kiprun Singapore tent setup')">Get a setup like this</button></div>
       </article>
-      <article class="rj-card reveal">
-        <div class="rj-media"><picture><source srcset="assets/images/job-tiger-balm-tentwall.webp" type="image/webp"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-tiger-balm-tentwall.jpg" alt="Close-up of the Tiger Balm tent wall printed with Roar with lasting pain relief, massage tables inside the marquee" width="1600" height="1200"></picture></div>
-        <div class="rj-body"><span class="rj-tag">Tent graphics</span><h3>Tiger Balm tent wall</h3><p>The long side wall of the same marquee — large-format printed graphics fitted panel by panel, with the recovery area set up inside.</p><button type="button" class="rj-btn" onclick="prefillQuote('Booth Setup','Tiger Balm tent wall and marquee setup')">Get a setup like this</button></div>
-      </article>
+      
       <article class="rj-card reveal">
         <div class="rj-media"><img class="rj-backdrop" src="assets/images/job-redoxon-counter-poster.jpg" alt="" aria-hidden="true"><video class="rj-contain" poster="assets/images/job-redoxon-counter-poster.jpg" muted loop playsinline preload="metadata" aria-label="Video of the curved LED counter built for the Redoxon mall roadshow"><source src="assets/videos/job-redoxon-counter.mp4" type="video/mp4"></video><button class="rj-play" type="button">▶ Play</button></div>
         <div class="rj-body"><span class="rj-tag">Curved LED · Video</span><h3>Redoxon mall roadshow</h3><p>A curved LED counter that wraps the brand film around the serving face — built for Redoxon's mall roadshow, with shelving and a lit display case behind it.</p><button type="button" class="rj-btn" onclick="prefillQuote('LED Screen Rental','curved LED counter from the Redoxon mall roadshow')">Get a setup like this</button></div>
       </article>
-      <article class="rj-card reveal">
-        <div class="rj-media"><picture><source srcset="assets/images/job-redoxon-counter.webp" type="image/webp"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-redoxon-counter.jpg" alt="Redoxon curved LED counter in a Singapore mall atrium with Level up your health with Redoxon branding and product shelves" width="1600" height="1200"></picture></div>
-        <div class="rj-body"><span class="rj-tag">Mall roadshow</span><h3>Redoxon counter, in the mall</h3><p>The finished roadshow counter in place — wraparound LED branding on the front, product shelving and a glass display case on the side.</p><button type="button" class="rj-btn" onclick="prefillQuote('Booth Setup','mall roadshow counter from the Redoxon setup')">Get a setup like this</button></div>
-      </article>
+      
       <article class="rj-card reveal">
         <div class="rj-media"><picture><source srcset="assets/images/job-redoxon-totem.webp" type="image/webp"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-redoxon-totem.jpg" alt="Redoxon LED totem in a mall atrium displaying a promotion next to a product display unit" width="1600" height="1200"></picture></div>
         <div class="rj-body"><span class="rj-tag">LED totem</span><h3>Redoxon LED totem</h3><p>A freestanding LED totem running the promotion in the mall walkway — tall, bright and readable from across the atrium.</p><button type="button" class="rj-btn" onclick="prefillQuote('LED Screen Rental','LED totem / digital standee as in the Redoxon setup')">Get a setup like this</button></div>
@@ -732,11 +730,28 @@
         <div class="rj-media"><picture><source srcset="assets/images/job-glenlivet-banquet.webp" type="image/webp"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-glenlivet-banquet.jpg" alt="Glenlivet curved LED display pillars glowing blue in a banquet room set with round tables" width="624" height="368"></picture></div>
         <div class="rj-body"><span class="rj-tag">Banquet displays</span><h3>Glenlivet banquet pillars</h3><p>Curved LED display pillars flanking a banquet room — bottle visuals glowing on both sides of the floor for a Glenlivet dinner event.</p><button type="button" class="rj-btn" onclick="prefillQuote('LED Screen Rental','LED display pillars from the Glenlivet banquet setup')">Get a setup like this</button></div>
       </article>
+      <article class="rj-card reveal">
+        <div class="rj-media rj-loop" data-rj-loop aria-label="Erdinger booth photos, auto-looping real job images"><img class="rj-ph active" loading="lazy" decoding="async" src="assets/images/job-erdinger-booth.jpg" alt="Real job: Erdinger booth setup with branded backdrop and counters in Singapore" width="1200" height="900" data-label="Real job — Erdinger booth"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-erdinger-led-wall-counters.jpg" alt="Real job: Erdinger LED wall with illuminated counters at a Singapore event" width="1200" height="675" data-label="Real job — Erdinger LED wall"><span class="rj-label">Real job — Erdinger booth</span></div>
+        <div class="rj-body"><span class="rj-tag">Booth + LED wall</span><h3>Erdinger booth &amp; LED wall</h3><p>Branded booth with a wide LED wall and illuminated counters — backdrop, serving counters and screen built as one setup.</p><button type="button" class="rj-btn" onclick="prefillQuote('Booth Setup','Erdinger-style booth with LED wall and counters')">Get a setup like this</button></div>
+      </article>
+      <article class="rj-card reveal">
+        <div class="rj-media"><video poster="assets/images/monster-one-boxing-poster.jpg" muted loop playsinline preload="metadata" aria-label="Video of the boxer machine at the Monster Energy ONE Championship event"><source src="assets/videos/monster-one-boxing.mp4" type="video/mp4"></video><button class="rj-play" type="button">▶ Play</button></div>
+        <div class="rj-body"><span class="rj-tag">Boxer game · Video</span><h3>Monster Energy × ONE boxer</h3><p>Boxer machine activation in front of the Monster Energy × ONE backdrop — crowd queues, big screen beside it, crew-run on the day.</p><button type="button" class="rj-btn" onclick="prefillQuote('Roadshow Games','boxer machine activation like the Monster Energy ONE event')">Get a setup like this</button></div>
+      </article>
+      <article class="rj-card reveal">
+        <div class="rj-media rj-loop" data-rj-loop aria-label="Tiger Balm mall pedestals photos, auto-looping real job images"><img class="rj-ph active" loading="lazy" decoding="async" src="assets/images/job-tiger-balm-mall-pedestals.jpg" alt="Real job: Tiger Balm branded display pedestals at a Singapore mall roadshow" width="1200" height="900" data-label="Real job — Tiger Balm pedestals"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-tiger-balm-mall-pedestals-angle.jpg" alt="Real job: Tiger Balm mall roadshow display pedestals from another angle" width="1200" height="900" data-label="Real job — Tiger Balm, side angle"><span class="rj-label">Real job — Tiger Balm pedestals</span></div>
+        <div class="rj-body"><span class="rj-tag">Mall roadshow</span><h3>Tiger Balm mall pedestals</h3><p>Branded display pedestals for a Tiger Balm mall activation — product plinths built, delivered and set in the atrium.</p><button type="button" class="rj-btn" onclick="prefillQuote('Booth Setup','Tiger Balm-style mall roadshow pedestals and display')">Get a setup like this</button></div>
+      </article>
+      <article class="rj-card reveal">
+        <div class="rj-media"><img class="rj-ph" loading="lazy" decoding="async" src="assets/images/job-monster-one-backdrop.jpg" alt="Real job: Monster Energy ONE Championship branded backdrop wall in Singapore" width="675" height="1200"></div>
+        <div class="rj-body"><span class="rj-tag">Backdrop wall</span><h3>Monster Energy × ONE backdrop</h3><p>Step-and-repeat backdrop wall for the Monster Energy × ONE activation — the photo wall behind the boxer game.</p><button type="button" class="rj-btn" onclick="prefillQuote('Booth Setup','Monster Energy ONE-style branded backdrop wall')">Get a setup like this</button></div>
+      </article>
+
     </div>
     <div class="rj-controls">
       <button type="button" class="rj-nav" id="rjPrev" aria-label="Previous job">&#8249;</button>
       <div class="rj-dots" id="rjDots" aria-label="Choose job"></div>
-      <span class="rj-count" id="rjCount" aria-live="polite">1 / 10</span>
+      <span class="rj-count" id="rjCount" aria-live="polite">1 / 12</span>
       <button type="button" class="rj-nav" id="rjNext" aria-label="Next job">&#8250;</button>
     </div>
     </div>
@@ -1041,6 +1056,27 @@
     v.addEventListener('ended',sync);
   });
 
+
+  /* In-card photo loops: one shared 3s timer, all cards change in sync */
+  (function(){
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    var boxes=[].slice.call(document.querySelectorAll("[data-rj-loop]")).map(function(box){
+      return {box:box,imgs:box.querySelectorAll("img.rj-ph"),label:box.querySelector(".rj-label"),paused:false};});
+    if(!boxes.length)return;
+    var rjLoopTick=0,timer=null;
+    function showAll(){boxes.forEach(function(b){if(b.paused)return;var i=rjLoopTick%b.imgs.length;
+      [].forEach.call(b.imgs,function(im,j){im.classList.toggle("active",j===i);});
+      if(b.label)b.label.textContent=b.imgs[i].getAttribute("data-label")||"";});}
+    function start(){if(!timer&&!document.hidden)timer=setInterval(function(){rjLoopTick++;showAll();},3000);}
+    function stop(){clearInterval(timer);timer=null;}
+    boxes.forEach(function(b){
+      b.box.addEventListener("mouseenter",function(){b.paused=true;});
+      b.box.addEventListener("mouseleave",function(){b.paused=false;showAll();});
+      b.box.addEventListener("touchstart",function(){b.paused=true;},{passive:true});
+      b.box.addEventListener("touchend",function(){b.paused=false;showAll();},{passive:true});});
+    document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+    showAll();start();
+  })();
 
   /* Recent-jobs swipeable deck: swipe/drag, buttons, dots, keys.
      Auto-loop (3s) ONLY while in view; pauses on hover, focus, touch,
