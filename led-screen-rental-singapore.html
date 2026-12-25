@@ -269,6 +269,15 @@
     .pick-help { background: var(--nav); } .pick-help .pick-body { justify-content: center; padding: 2rem; } .pick-help h3 { color: #fff; font-size: 1.5rem; } .pick-help p { color: rgba(255,255,255,0.75); } .pick-help .pick-btn { margin-top: 0.5rem; }
     .pick-card { transition: box-shadow 0.2s, border-color 0.2s; } .pick-card:hover { border-color: var(--yellow); box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
     .pick-img { position: relative; } .pick-img span { position: absolute; left: 0.75rem; bottom: 0.75rem; background: rgba(20,20,20,0.82); color: #fff; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.6rem; border-radius: 4px; }
+
+    .pick-loop { aspect-ratio: 1/1; overflow: hidden; background:#f2f2f2; }
+    .pick-loop img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .7s ease; }
+    .pick-loop img.active { opacity:1; }
+    .pick-loop .loop-dots { position:absolute; right:.75rem; bottom:.85rem; display:flex; gap:.35rem; z-index:2; }
+    .pick-loop .loop-dots i { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.55); display:block; }
+    .pick-loop .loop-dots i.on { background:#fff; }
+    .pick-loop span { z-index:2; }
+    @media (prefers-reduced-motion: reduce) { .pick-loop img { transition:none; } }
     .logo-strip { padding: 1.5rem 3rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 2.5rem; } .logo-strip p { font-size: 0.85rem; color: #555; flex: 0 0 auto; }
     .logo-strip div { display: flex; flex: 1; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap; } .logo-strip img { height: 38px; width: auto; max-width: 110px; object-fit: contain; }
     .quick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; margin-top: 2.5rem; } .quick-grid h3 { font-family: 'Montserrat', sans-serif; font-size: 1.1rem; font-weight: 800; margin-bottom: 0.5rem; } .quick-grid p { font-size: 0.92rem; color: #555; line-height: 1.75; }
@@ -391,10 +400,10 @@
   <p class="sec-sub">Every rental includes delivery, setup and teardown. Choose the closest match and WhatsApp us your date. We will confirm the right size for your space.</p>
   <div class="pick-grid">
     <article class="pick-card">
-      <div class="pick-img"><img src="assets/images/led-concept-curved-counter.jpg" alt="Curved LED counter rental concept image" width="483" height="537" loading="lazy"><span>Concept image</span></div>
+      <div class="pick-img pick-loop" data-loop aria-label="Curved LED counter rental photos, auto-looping concept and real job images"><img class="active" src="assets/images/led-concept-curved-counter.jpg" alt="Curved LED counter rental concept image — LED screen counter" width="483" height="537" loading="lazy" data-label="Concept image"><img src="assets/images/led-real-curved-counter-redoxon.jpg" alt="Real job: Redoxon curved LED screen counter rental at a Singapore mall roadshow" width="864" height="792" loading="lazy" data-label="Real job — Redoxon"><img src="assets/images/led-real-curved-counter-unity.jpg" alt="Real job: curved LED screen counter rental at Unity pharmacy Singapore" width="416" height="417" loading="lazy" data-label="Real job — Unity"><span>Concept image</span><div class="loop-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div>
       <div class="pick-body">
         <h3>Curved LED Counter Rental</h3>
-        <p>A promo counter with a bright screen wrapped around the front.</p>
+        <p>An LED screen counter with a bright video screen wrapped around the curved front — a true LED display, not a lightbox.</p>
         <dl><dt>Best for</dt><dd>Sampling, supermarket and mall roadshows</dd><dt>Size</dt><dd>Size confirmed in your quote — send a photo and measurements of your space</dd><dt>Price</dt><dd>From S$1,180/day excl. GST; final itemised quote on WhatsApp</dd></dl>
         <a class="pick-btn" href="https://wa.me/6597532059?text=Hi%2C%20I%20would%20like%20a%20quote%20for%3A%20Curved%20LED%20Counter.%20Event%20date%3A%20" target="_blank" rel="noopener">Get a quote</a>
       </div>
@@ -410,12 +419,12 @@
     </article>
     
     <article class="pick-card">
-      <div class="pick-img"><img src="assets/images/led-concept-straight-counter.jpg" alt="Straight LED counter rental concept image" width="479" height="537" loading="lazy"><span>Concept image</span></div>
+      <div class="pick-img pick-loop" data-loop aria-label="Lightbox LED counter rental photos, auto-looping concept and real job images"><img class="active" src="assets/images/led-concept-straight-counter.jpg" alt="Lightbox LED counter rental concept image — straight lightbox counter" width="479" height="537" loading="lazy" data-label="Concept image"><img src="assets/images/led-real-straight-counter-chivas.jpg" alt="Real job: Chivas Regal straight lightbox LED counter rental in Singapore" width="900" height="563" loading="lazy" data-label="Real job — Chivas Regal"><span>Concept image</span><div class="loop-dots" aria-hidden="true"><i class="on"></i><i></i></div></div>
       <div class="pick-body">
-        <h3>Straight LED Counter Rental</h3>
-        <p>A straight promo counter with a bright LED screen across the front.</p>
+        <h3>Lightbox LED Counter Rental</h3>
+        <p>A straight lightbox LED counter with a bright illuminated front panel — also searched as a straight LED counter.</p>
         <dl><dt>Best for</dt><dd>Registration, sampling, prize redemption, welcome desks</dd><dt>Size</dt><dd>Small 1060 × 600mm / large 2060 × 800mm, size confirmed in your quote</dd><dt>Price</dt><dd>Indicative from S$880/day excl. GST, subject to availability; final itemised quote on WhatsApp</dd></dl>
-        <a class="pick-btn" href="https://wa.me/6597532059?text=Hi%2C%20I%20would%20like%20a%20quote%20for%3A%20Straight%20LED%20Counter.%20Event%20date%3A%20" target="_blank" rel="noopener">Get a quote</a>
+        <a class="pick-btn" href="https://wa.me/6597532059?text=Hi%2C%20I%20would%20like%20a%20quote%20for%3A%20Lightbox%20LED%20Counter.%20Event%20date%3A%20" target="_blank" rel="noopener">Get a quote</a>
       </div>
     </article>
     <article class="pick-card">
@@ -894,5 +903,19 @@
 </ol>
 <p>Last-minute? Ask anyway — urgent activations are prioritised where crew and stock allow, and we will tell you honestly if we cannot do it well. Mon–Sat 8am–8pm, jerron@kvell.com.sg.</p>
 </div></section>
-<section><div class="wrap"><h2>Indicative LED rental prices (Singapore)</h2><p>From-prices per day including delivery, setup and teardown in mainland Singapore, subject to availability and final itemised quote on WhatsApp. Multi-day hire is lower per day — ask us. Prices exclude GST unless stated in your quote.</p><figure style="margin:1rem 0"><img src="assets/images/led-wall-hanging-vs-stacking.png" alt="LED video wall installation types: hanging on truss (left) and ground stacking installation with support frame (right)" loading="lazy" style="width:100%;height:auto;border-radius:12px"><figcaption style="font-size:.85rem;color:#666">Installation types: hanging / flown on truss (left) vs ground stacking installation with support frame (right). Concept image — final mounting confirmed by venue survey.</figcaption></figure><ul><li>LED poster (640 × 1920mm): from S$780/day (pair from S$1,380/day)</li><li>LED counter (small 1060 × 600mm / large 2060 × 800mm, size confirmed in quote): from S$880/day, subject to availability</li><li>Curved LED counter (size confirmed in quote): from S$1,180/day</li><li>LED wall: from S$3,168/day (3×2m). Larger sizes (3×3m up to super-big) priced on enquiry — itemised quote by size, mounting, venue and days</li><li>Truss/stacking mounting: ground stacking installation, ground-supported truss, or flown truss subject to venue approval, rigging points and PE/venue rules where required — priced on enquiry by size and venue, quoted with crew and technician</li><li>Play &amp; Win Roadshow Kit (LED poster + curved counter + 1 game): indicative from S$2,680/day, subject to availability, excl. GST/prizes/branding</li></ul><p><a href="/roadshow-games-singapore">See roadshow games and Play &amp; Win kit</a> · WhatsApp +65 9753 2059 · jerron@kvell.com.sg · Mon–Sat 8am–8pm</p></div></section></body>
+<section><div class="wrap"><h2>Indicative LED rental prices (Singapore)</h2><p>From-prices per day including delivery, setup and teardown in mainland Singapore, subject to availability and final itemised quote on WhatsApp. Multi-day hire is lower per day — ask us. Prices exclude GST unless stated in your quote.</p><figure style="margin:1rem 0"><img src="assets/images/led-wall-hanging-vs-stacking.png" alt="LED video wall installation types: hanging on truss (left) and ground stacking installation with support frame (right)" loading="lazy" style="width:100%;height:auto;border-radius:12px"><figcaption style="font-size:.85rem;color:#666">Installation types: hanging / flown on truss (left) vs ground stacking installation with support frame (right). Concept image — final mounting confirmed by venue survey.</figcaption></figure><ul><li>LED poster (640 × 1920mm): from S$780/day (pair from S$1,380/day)</li><li>Lightbox LED counter / straight LED counter (small 1060 × 600mm / large 2060 × 800mm, size confirmed in quote): from S$880/day, subject to availability</li><li>Curved LED counter — LED screen counter (size confirmed in quote): from S$1,180/day</li><li>LED wall: from S$3,168/day (3×2m). Larger sizes (3×3m up to super-big) priced on enquiry — itemised quote by size, mounting, venue and days</li><li>Truss/stacking mounting: ground stacking installation, ground-supported truss, or flown truss subject to venue approval, rigging points and PE/venue rules where required — priced on enquiry by size and venue, quoted with crew and technician</li><li>Play &amp; Win Roadshow Kit (LED poster + curved counter + 1 game): indicative from S$2,680/day, subject to availability, excl. GST/prizes/branding</li></ul><p><a href="/roadshow-games-singapore">See roadshow games and Play &amp; Win kit</a> · WhatsApp +65 9753 2059 · jerron@kvell.com.sg · Mon–Sat 8am–8pm</p></div></section><script>
+(function(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+document.querySelectorAll("[data-loop]").forEach(function(box){
+ var imgs=box.querySelectorAll("img"),label=box.querySelector("span"),dots=box.querySelectorAll(".loop-dots i"),i=0,timer=null;
+ function show(n){imgs[i].classList.remove("active");if(dots[i])dots[i].classList.remove("on");i=n%imgs.length;imgs[i].classList.add("active");if(dots[i])dots[i].classList.add("on");if(label)label.textContent=imgs[i].getAttribute("data-label")||"";}
+ function start(){if(!timer&&!document.hidden)timer=setInterval(function(){show(i+1)},3000);}
+ function stop(){clearInterval(timer);timer=null;}
+ box.addEventListener("mouseenter",stop);box.addEventListener("mouseleave",start);
+ box.addEventListener("focusin",stop);box.addEventListener("focusout",start);
+ box.addEventListener("touchstart",stop,{passive:true});
+ document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+ start();
+});})();
+</script>
+</body>
 </html>
